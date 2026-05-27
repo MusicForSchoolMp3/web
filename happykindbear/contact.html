@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Bear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root { --p-br: #5D4037; --l-br: #8D6E63; --cr: #FDF5E6; --wh: #FFFFFF; }
+        body { animation: fI 0.6s ease-out; background-color: var(--cr); font-family: 'Quicksand', sans-serif; margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column; overflow: hidden; }
+        @keyframes fI { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        #r-c { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .drop { position: absolute; width: 2px; height: 20px; background: var(--l-br); opacity: 0.2; animation: fl linear infinite; }
+        @keyframes fl { 0% { transform: translateY(-100px); } 100% { transform: translateY(100vh); } }
+        .c-c { background: white; width: 90%; max-width: 500px; padding: 40px; border-radius: 20px; border: 6px solid var(--p-br); box-shadow: 15px 15px 0px var(--p-br); z-index: 10; position: relative; }
+        h2 { font-family: 'Fredoka One', cursive; color: var(--p-br); margin: 0 0 20px; }
+        .f-g { margin-bottom: 20px; text-align: left; }
+        label { display: block; font-weight: bold; color: var(--l-br); margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 12px; border: 3px solid var(--p-br); border-radius: 12px; font-family: inherit; box-sizing: border-box; background: var(--cr); outline: none; }
+        .s-b { background: var(--p-br); color: white; border: none; padding: 15px 30px; border-radius: 15px; font-family: 'Fredoka One', cursive; font-size: 1.2rem; cursor: pointer; transition: 0.2s; width: 100%; }
+        .s-b:hover:not(:disabled) { transform: scale(1.03); background: #3E2723; }
+        .s-b:disabled { background: #ccc; color: #666; cursor: not-allowed; }
+        .e-b { margin-top: 25px; padding-top: 20px; border-top: 2px dashed var(--l-br); text-align: center; color: var(--p-br); }
+        .b-b { margin-bottom: 20px; text-decoration: none; color: var(--p-br); font-weight: 900; z-index: 10; transition: 0.2s; }
+        #s-m { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(93, 64, 55, 0.8); z-index: 100; justify-content: center; align-items: center; }
+        .m-c { background: var(--wh); padding: 40px; border-radius: 30px; border: 6px solid var(--p-br); text-align: center; box-shadow: 10px 10px 0px #3E2723; max-width: 400px; width: 80%; animation: pI 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes pI { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-btn { background: var(--p-br); color: white; padding: 10px 25px; border-radius: 50px; cursor: pointer; border: none; font-family: inherit; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div id="r-c"></div>
+    <div id="s-m">
+        <div class="m-c">
+            <h3>Message Delivered! 🧸</h3>
+            <p>Your note has been safely tucked into Bear's honey jar.</p>
+            <button class="close-btn" id="cl-m">Awesome!</button>
+        </div>
+    </div>
+
+    <a href="index.html" class="b-b">← Nevermind, go back!</a>
+
+    <div class="c-c">
+        <h2>Send a Message</h2>
+        <form id="c-f" action="https://formspree.io/f/mgoqrwll" method="POST">
+            <input type="text" name="_gotcha" style="display:none !important" tabindex="-1">
+            <div class="f-g"><label>Name</label><input type="text" name="name" required placeholder="Honey Collector"></div>
+            <div class="f-g"><label>Email</label><input type="email" name="email" required placeholder="email@example.com"></div>
+            <div class="f-g"><label>Message</label><textarea name="message" rows="4" required placeholder="Say hello..."></textarea></div>
+            <button type="submit" id="s-t" class="s-b">Send Mail!</button>
+        </form>
+        <div class="e-b"><strong>kindhappybear@email.com</strong></div>
+    </div>
+
+    <script>
+        /* fuck off skids yall losers */
+        (function() {
+            const _0x1 = document, _0x2 = window, _0x3 = "bear_form_last_sent", _0x4 = 36000000;
+            const _0x5 = _0x1.getElementById("c-f"), _0x6 = _0x1.getElementById("s-m"), _0x7 = _0x1.getElementById("s-t");
+
+            function _0x8() {
+                const ts = localStorage.getItem(_0x3);
+                if (ts) {
+                    const diff = Date.now() - parseInt(ts);
+                    if (diff < _0x4) {
+                        const h = Math.ceil((_0x4 - diff) / 3600000);
+                        _0x7.disabled = true;
+                        _0x7.innerText = "Wait " + h + "h";
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            _0x8();
+
+            _0x5.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (_0x8()) return;
+                _0x7.disabled = true; _0x7.innerText = "Sending...";
+                try {
+                    const res = await fetch(_0x5.action, {
+                        method: "POST",
+                        body: new FormData(_0x5),
+                        headers: { 'Accept': 'application/json' }
+                    });
+                    if (res.ok) {
+                        _0x6.style.display = "flex";
+                        _0x5.reset();
+                        localStorage.setItem(_0x3, Date.now().toString());
+                        _0x8();
+                    } else { throw new Error(); }
+                } catch (err) {
+                    alert("Error!");
+                    _0x7.disabled = false; _0x7.innerText = "Send Mail!";
+                }
+            });
+
+            _0x1.getElementById("cl-m").onclick = () => _0x6.style.display = "none";
+
+            const _0x9 = _0x1.getElementById("r-c");
+            if (_0x9) {
+                let html = "";
+                for (let i = 0; i < 40; i++) {
+                    const l = Math.random() * 100, d = Math.random() * -5, s = Math.random() * 2 + 1;
+                    html += `<div class="drop" style="left:${l}vw;animation-delay:${d}s;animation-duration:${s}s"></div>`;
+                }
+                _0x9.innerHTML = html;
+            }
+        })();
+    </script>
+</body>
+</html>

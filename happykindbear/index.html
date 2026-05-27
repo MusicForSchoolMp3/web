@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@happykindbear | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-brown: #5D4037; --light-brown: #8D6E63; --cream: #FDF5E6; --white: #FFFFFF; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: var(--cream); font-family: 'Quicksand', sans-serif; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        #rain-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .drop { position: absolute; width: 2px; height: 20px; background: var(--light-brown); opacity: 0.3; border-radius: 5px; animation: fall linear infinite; }
+        @keyframes fall { 0% { transform: translateY(-100px); } 100% { transform: translateY(100vh); } }
+        .profile-card { background: var(--white); padding: 3rem; border-radius: 40px; border: 8px solid var(--primary-brown); box-shadow: 12px 12px 0px var(--primary-brown); text-align: center; z-index: 10; max-width: 350px; width: 90%; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .pfp { width: 120px; height: 120px; background: var(--primary-brown); border-radius: 50%; margin: 0 auto 1.5rem; border: 5px solid var(--primary-brown); overflow: hidden; }
+        h1 { font-family: 'Fredoka One', cursive; color: var(--primary-brown); margin: 0; font-size: 2rem; }
+        p { color: var(--light-brown); margin: 0.5rem 0 2rem; font-weight: bold; }
+        .links { display: flex; flex-direction: column; gap: 12px; }
+        .link-btn { background: var(--primary-brown); color: var(--white); text-decoration: none; padding: 12px; border-radius: 15px; font-weight: bold; transition: all 0.2s ease; border: 3px solid transparent; }
+        .link-btn:hover { background: var(--white); color: var(--primary-brown); border: 3px solid var(--primary-brown); transform: translateY(-3px) scale(1.05); }
+        .alt-btn { background: var(--white); color: var(--primary-brown); border: 3px dashed var(--primary-brown); }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .floating { animation: float 4s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+    <div id="rain-container"></div>
+    <div class="profile-card floating">
+        <div class="pfp">
+            <img src="bear.png" style="width:100%; height:100%; object-fit: cover;">
+        </div>
+        <h1>@happykindbear</h1>
+        <p>@happykindbear on all platforms.</p>
+        <div class="links">
+            <a href="aboutme.html" class="link-btn">About Me</a>
+            <a href="tools.html" class="link-btn alt-btn">Download My Tools</a>
+            <a href="contact.html" class="link-btn">Contact Me</a>
+        </div>
+    </div>
+    <script>
+        /* Protected Interface Logic */
+        (function(_0x1,_0x2){const _0x3=function(){const _0x4=['innerHTML','rain-container','createElement','style','animation-duration','animation-delay','left','vw','random','appendChild','drop'];return _0x4;};const _0x5=function(_0x6,_0x7){const _0x8=_0x3();return _0x5=function(_0x9,_0x10){_0x9=_0x9-0x0;let _0x11=_0x8[_0x9];return _0x11;},_0x5(_0x6,_0x7);};const _0x12=document.getElementById(_0x5(0x1));if(!_0x12)return;let _0x13='';for(let _0x14=0x0;_0x14<0x50;_0x14++){const _0x15=Math[_0x5(0x8)]()*0x64;const _0x16=Math[_0x5(0x8)]()*-0x5;const _0x17=Math[_0x5(0x8)]()*0x2+0x1;_0x13+='<div\x20class="drop"\x20style="left:'+_0x15+'vw;animation-delay:'+_0x16+'s;animation-duration:'+_0x17+'s"></div>';}_0x12[_0x5(0x0)]=_0x13;})();
+    </script>
+</body>
+</html>
